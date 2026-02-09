@@ -34,3 +34,18 @@ value = module.bastion_sg.sg_id
 
 
 }
+
+resource "aws_ssm_parameter"  "app-alb_sg_id"{
+
+    name = "/${var.project_name}/${var.environment}/app-alb_sg_id"
+    type = "String"
+    value = module.app-alb-sg.sg_id
+}
+
+resource "aws_ssm_parameter"  "vpn_sg_id"{
+
+    name = "/${var.project_name}/${var.environment}/vpn_sg_id"
+    type = "String"
+    value = module.vpn-sg.sg_id
+}
+
